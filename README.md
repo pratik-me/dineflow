@@ -1,32 +1,20 @@
-# `Turborepo` Vite starter
+# DineTime : Restaurant Management System
 
-This is a community-maintained example. If you experience a problem, please submit a pull request with a fix. GitHub Issues will be closed.
+## Tech Stack
 
-## Using this example
-
-Run the following command:
-
-```sh
-npx create-turbo@latest -e with-vite-react
-```
-
-## What's inside?
-
-This Turborepo includes the following packages and apps:
-
-### Apps and Packages
-
-- `web`: react [vite](https://vitejs.dev) ts app
-- `@repo/ui`: a stub component library shared by `web` application
-- `@repo/eslint-config`: shared `eslint` configurations
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package and app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+| Layer            | Technology                        |
+| ---------------- | --------------------------------- |
+| Frontend         | React, Nextjs, TanStack Query     |
+| Frontend UI      | Tailwind CSS, Shadcn UI, Recharts |
+| State Management | Zustand                           |
+| Backend          | Node.js, Express, pnpm            |
+| Database         | MongoDB                           |
+| ORM              | Prisma ORM                        |
+| Auth             | Better Auth                       |
+| Payments         | Stripe                            |
+| AI               | Gemini AI                         |
+| Background Jobs  | Inngest                           |
+| Real-time        | Socket.io                         |
+| File Uploads     | EdgeStore                         |
+| Rich Text        | PortableText                      |
+| Language         | TypeScript                        |

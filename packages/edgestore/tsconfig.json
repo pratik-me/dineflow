@@ -1,0 +1,20 @@
+{
+  "include": ["."],
+  "extends": "@repo/typescript-config/base.json",
+  "exclude": ["node_modules"],
+  "compilerOptions": {
+    "target": "es2016",
+    "module": "esnext",
+    "rootDir": "./",
+    "baseUrl": "./",
+    "esModuleInterop": true,
+    "preserveConstEnums": true,
+    "declaration": false,
+    "declarationMap": false,
+
+    "strict": true,
+    "strictNullChecks": true,
+    
+    "skipLibCheck": true
+  }
+}
