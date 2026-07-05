@@ -1,20 +1,18 @@
 {
-  "include": ["."],
   "extends": "@repo/typescript-config/base.json",
-  "exclude": ["node_modules"],
+  "include": ["."],
+  "exclude": ["node_modules", "dist"],
   "compilerOptions": {
-    "target": "es2016",
-    "module": "esnext",
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext", 
     "rootDir": "./",
-    "baseUrl": "./",
-    "esModuleInterop": true,
+    "outDir": "./dist",
     "preserveConstEnums": true,
-    "declaration": false,
-    "declarationMap": false,
-
+    "preserveSymlinks": true,
     "strict": true,
     "strictNullChecks": true,
-    
-    "skipLibCheck": true
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true
   }
 }

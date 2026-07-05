@@ -1,32 +1,27 @@
 import dotenv from "dotenv";
 import express, {
-  type Application,
   type Request,
   type Response,
 } from "express";
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
-import bodyParser from "body-parser";
 import morgan from "morgan";
 import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
+import { edgestoreHandler } from "@repo/edgestore"
 import { createServer } from "http";
 
-import { getIO, initSocket } from "../lib/socket";
+import { getIO, initSocket } from "../lib/socket.js";
 
 dotenv.config();
-const app: Application = express();
+const app = express();
 const PORT = process.env.PORT || 5000;
-// Create HTTP Server
 const httpServer = createServer(app);
 
-//  Initialize Socket.IO globally 👈
 initSocket(httpServer);
 
-// Make 'io' accessible in Express req.app.get("io") for backwards compatibility
 app.set("io", getIO());
 
-// Middleware => security, parsing, etc.
 app.use(
   cors({
     origin: process.env.CLIENT_URL || "http://localhost:5173",
@@ -39,15 +34,16 @@ app.use(
   }),
 );
 
-// parsing
 app.use(express.json());
 app.use(cookieParser());
-app.use(bodyParser.json());
+app.use(express.urlencoded({ extended: true }))
 
-// logging
 if (process.env.NODE_ENV === "development") {
   app.use(morgan("dev"));
 }
+
+app.get("/edgestore/*splat", edgestoreHandler);
+app.post("/edgestore/*splat", edgestoreHandler);
 
 
 app.get("/", (req: Request, res: Response) => {
@@ -55,7 +51,6 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 
-// global error handler
 app.use((err: any, req: Request, res: Response, next: any) => {
   const statusCode = res.statusCode === 200 ? 500 : res.statusCode;
   res.status(statusCode);
@@ -65,7 +60,6 @@ app.use((err: any, req: Request, res: Response, next: any) => {
   });
 });
 
-// Start the server
 httpServer.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });

@@ -17,4 +17,5 @@
 | Real-time        | Socket.io                         |
 | File Uploads     | EdgeStore                         |
 | Rich Text        | PortableText                      |
+| Print            | react-to-print                    |
 | Language         | TypeScript                        |

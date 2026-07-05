@@ -1,5 +1,7 @@
+import "@edgestore/shared"
 import { initEdgeStore } from "@edgestore/server";
 import { createEdgeStoreExpressHandler } from "@edgestore/server/adapters/express";
+import type { RequestHandler } from "express";
 
 const es = initEdgeStore.create();
 const edgeStoreRouter = es.router({
@@ -9,9 +11,7 @@ const edgeStoreRouter = es.router({
   }),
 });
 
-export type EdgeStoreRouter = typeof edgeStoreRouter;
-
-const handler = createEdgeStoreExpressHandler({
+const handler: RequestHandler = createEdgeStoreExpressHandler({
   router: edgeStoreRouter,
 });
 

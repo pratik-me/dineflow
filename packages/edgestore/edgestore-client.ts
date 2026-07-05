@@ -1,8 +1,6 @@
-// You can import it from the other project if it's just the type
-import type { EdgeStoreRouter } from "./edgestore-server"; // optional, for type safety
 import { createEdgeStoreProvider } from "@edgestore/react";
 
-const { EdgeStoreProvider, useEdgeStore } =
-  createEdgeStoreProvider<EdgeStoreRouter>();
+const providerInstance = createEdgeStoreProvider() as any;
 
-export { EdgeStoreProvider, useEdgeStore };
+export const EdgeStoreProvider = providerInstance.EdgeStoreProvider;
+export const useEdgeStore = providerInstance.useEdgeStore;
