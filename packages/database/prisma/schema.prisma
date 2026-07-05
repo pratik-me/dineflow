@@ -1,19 +1,20 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+    provider = "prisma-client"
+    output   = "../generated/prisma"
 }
 
 datasource db {
-  provider = "mongodb"
-  url      = env("DATABASE_URL")
+    provider = "mongodb"
+    url = env("DATABASE_URL")
 }
+
 
 //? User MODELS
 enum Role {
   ADMIN
   MANAGER
-  STAFF // Waiters, POS operators
-  KITCHEN // Chefs
+  STAFF            // Waiters, POS operators
+  KITCHEN          // Chefs
   CUSTOMER
 }
 
@@ -187,7 +188,7 @@ model Table {
   id      String      @id @default(auto()) @map("_id") @db.ObjectId
   name    String      @unique
   seats   Int
-  section Section      @default(Dining_Room)
+  section Section     @default(Dining_Room)
   shape   TableType   @default(square)
   status  TableStatus @default(AVAILABLE)
 

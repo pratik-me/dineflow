@@ -1,0 +1,22 @@
+{
+  "name": "@repo/socket",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsc && tsc --watch",
+    "build": "tsc"
+  },
+  "types": "./dist/socket.d.ts",
+  "exports": {
+    ".": "./dist/socket.js"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^26.1.0",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.3"
+  }
+}

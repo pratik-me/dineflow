@@ -1,0 +1,12 @@
+{
+  "extends": "@repo/typescript-config/base.json",
+  "exclude": ["node_modules", "dist", "generated/client"],
+  "include": ["./src/*"],
+  "compilerOptions": {
+    "rootDir": "./",
+    "outDir": "./dist",
+    "preserveSymlinks": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  }
+}

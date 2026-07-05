@@ -1,0 +1,25 @@
+{
+  "name": "@repo/database",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsc && tsc --watch",
+    "build": "tsc"
+  },
+  "exports": {
+    ".": "./dist/src/prisma.js"
+  },
+  "types": "./dist/src/prisma.d.ts",
+  "main": "./dist/src/prisma.js",
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^26.1.0",
+    "dotenv": "^17.4.2",
+    "prisma": "6",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@prisma/client": "6"
+  }
+}

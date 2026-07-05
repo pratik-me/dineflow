@@ -1,8 +1,11 @@
 {
-  "name": "server",
+  "name": "@repo/server",
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "exports": {
+    "./socket": "./lib/socket.ts"
+  },
   "scripts": {
     "dev": "tsx --watch src/server.ts",
     "start:server": "INNGEST_DEV=1 nodemon --exec bun run src/server.ts",

@@ -1,16 +1,27 @@
 {
-  "name": "auth",
+  "name": "@repo/auth",
   "version": "0.0.0",
+  "module": "NodeNext",
   "private": true,
-    "devDependencies": {
-    "tsx": "^4.21.0"
-  },
-  "peerDependencies": {
-    "typescript": "^6.0.3"
+  "scripts": {
+    "dev": "tsc && tsc --watch",
+    "build": "tsc"
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "^1.6.9",
+    "@repo/socket": "workspace:*",
+    "@repo/server": "workspace:*",
+    "@repo/database": "workspace:*",
     "@better-auth/stripe": "^1.6.14",
-    "better-auth": "^1.6.9"
+    "better-auth": "^1.6.9",
+    "crypto": "^1.0.1",
+    "stripe": "^22.0.0"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "dotenv": "^17.4.2",
+    "@types/node": "^26.1.0",
+    "typescript": "5.5.4"
   }
 }
