@@ -1,5 +1,6 @@
 // app/layout.tsx
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Saira, Geist } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
 import ToastProvider from "@/providers/toast-provider";
@@ -19,8 +20,8 @@ export const metadata: Metadata = {
   title: "DineFlow",
   description: "A restaurant management application",
   icons: {
-    icon: "./favicon.ico",
-    apple: "./favicon.ico",
+    icon: "./aleph-purple.png",
+    apple: "./aleph-purple.png",
   },
 };
 
@@ -36,28 +37,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var storageKey = "medflow-theme";
-                  var defaultTheme = "system";
-                  var theme = localStorage.getItem(storageKey) || defaultTheme;
-                  var supportDarkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
-                  
-                  var root = document.documentElement;
-                  root.classList.remove("light", "dark");
-                  
-                  if (theme === "dark" || (theme === "system" && supportDarkMode)) {
-                    root.classList.add("dark");
-                  } else {
-                    root.classList.add("light");
-                  }
-                } catch (e) {}
-              })();
-            `,
-          }}
+        <Script 
+          src="/scripts/theme-init.ts" 
+          strategy="beforeInteractive"           // Executes the script before react hydration happens 
         />
       </head>
       <body>
