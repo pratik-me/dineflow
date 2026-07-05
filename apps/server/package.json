@@ -30,6 +30,7 @@
   "dependencies": {
     "@repo/auth": "workspace:*",
     "@repo/database": "workspace:*",
+    "@repo/socket": "workspace:*",
     "@repo/edgestore": "workspace:*",
     "@google/genai": "^2.8.0",
     "@google/generative-ai": "^0.24.1",

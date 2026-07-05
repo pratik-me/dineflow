@@ -1,31 +1,34 @@
 import { createAccessControl } from "better-auth/plugins/access";
 import {
-    defaultStatements,
+  defaultStatements,
+  adminAc,
+  userAc,
 } from "better-auth/plugins/admin/access";
 
 export const allPermissions = [
-    "create",
-    "read",
-    "update",
-    "delete",
-    "cancel",
-    "view",
-    "ban",
-    "get",
-    "list",
-    "set-role",
+  "create",
+  "read",
+  "update",
+  "delete",
+  "cancel",
+  "view",
+  "ban",
+  "get",
+  "list",
+  "set-role",
+  "generate",
 ] as const;
 
+// 1. Define all resources and their possible actions in your system
 const statements = {
-    ...defaultStatements,
-    order: ["create", "read", "update", "delete", "cancel"],
-    category: ["create", "read", "update", "delete"],
-    menu: ["create", "read", "update", "delete", "generate"],
-    table: ["create", "read", "update", "delete"],
-    reservation: ["create", "read", "update", "delete"],
-    kds: ["view", "update_status"],                                // Kitchen Display System
-    report: ["view"],                                              // Analytics & Financials
-    session: ["list", "revoke", "delete"],
+  ...defaultStatements,
+  order: ["create", "read", "update", "delete", "cancel"],
+  category: ["create", "read", "update", "delete"],
+  menu: ["create", "read", "update", "delete", "generate"],
+  table: ["create", "read", "update", "delete"],
+  reservation: ["create", "read", "update", "delete"],
+  kds: ["view", "update_status"],                           // Kitchen Display System
+  report: ["view"],                                         // Analytics & Financials
 } as const;
 
 export const ac = createAccessControl(statements);

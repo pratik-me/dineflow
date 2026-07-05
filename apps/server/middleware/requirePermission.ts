@@ -22,7 +22,6 @@ export const requirePermission = (
 ) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
-      // 1. Get Session
       const session = await auth.api.getSession({
         headers: fromNodeHeaders(req.headers),
       });
@@ -31,7 +30,6 @@ export const requirePermission = (
         return res.status(401).json({ error: "Unauthorized: Please log in." });
       }
 
-      // 2. Check Permission
       const permissionResponse = await auth.api.userHasPermission({
         headers: fromNodeHeaders(req.headers),
         body: {
@@ -42,13 +40,11 @@ export const requirePermission = (
         },
       });
 
-      // error
       if (permissionResponse.error) {
         console.error("Permission check error:", permissionResponse.error);
         return res.status(500).json({ error: "Internal Server Error" });
       }
 
-      // success or not allowed
       if (permissionResponse.success) {
         (req as any).user = session.user;
         (req as any).session = session.session;

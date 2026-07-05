@@ -17,7 +17,7 @@ export const getDashboardStats = async (req: Request, res: Response) => {
       return Math.round(((current - previous) / previous) * 100);
     };
 
-    // 1. Fetch Current 7 Days Orders
+    //-> 1. Fetch Current 7 Days Orders
     const currentOrders = await prisma.order.findMany({
       where: {
         createdAt: { gte: sevenDaysAgo },
@@ -25,7 +25,7 @@ export const getDashboardStats = async (req: Request, res: Response) => {
       },
     });
 
-    // 2. Fetch Previous 7 Days Orders
+    //-> 2. Fetch Previous 7 Days Orders
     const previousOrders = await prisma.order.findMany({
       where: {
         createdAt: { gte: fourteenDaysAgo, lt: sevenDaysAgo },
@@ -33,7 +33,7 @@ export const getDashboardStats = async (req: Request, res: Response) => {
       },
     });
 
-    // 3. Aggregate Data
+    //-> 3. Aggregate Data
     const currentRevenue = currentOrders
       .filter((o: any) => o.paymentStatus === "PAID")
       .reduce((sum: number, order: any) => sum + order.totalAmount, 0);
@@ -87,7 +87,7 @@ export const getDashboardCharts = async (req: Request, res: Response) => {
     sevenDaysAgo.setDate(now.getDate() - 6);
     sevenDaysAgo.setHours(0, 0, 0, 0);
 
-    // Fetch all PAID orders from the last 7 days
+    //? Fetch all PAID orders from the last 7 days
     const orders = await prisma.order.findMany({
       where: {
         createdAt: { gte: sevenDaysAgo },
@@ -227,7 +227,7 @@ export const getDashboardLists = async (req: Request, res: Response) => {
     const outOfStockItems = await prisma.menuItem.findMany({
       where: { isAvailable: false },
       select: { id: true, name: true, image: true },
-      take: 4, // Limit to 4 for the dashboard preview
+      take: 4,
     });
 
     res.status(200).json({
