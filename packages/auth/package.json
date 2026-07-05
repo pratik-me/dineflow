@@ -7,6 +7,10 @@
     "dev": "tsc && tsc --watch",
     "build": "tsc"
   },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
   "dependencies": {
     "@better-auth/prisma-adapter": "^1.6.9",
     "@repo/socket": "workspace:*",

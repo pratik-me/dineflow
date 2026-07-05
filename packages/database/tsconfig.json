@@ -7,6 +7,6 @@
     "outDir": "./dist",
     "preserveSymlinks": true,
     "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true
+    "skipLibCheck": true           
   }
 }

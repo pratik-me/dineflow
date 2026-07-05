@@ -1,3 +1,4 @@
 import "dotenv/config";
-export * from "./better-auth.client";
-export * from "./better-auth.server"
+export * from "./auth";
+export * from "./better-client"
+export * from "./permissions"

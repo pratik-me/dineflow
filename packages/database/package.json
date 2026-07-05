@@ -7,10 +7,10 @@
     "build": "tsc"
   },
   "exports": {
-    ".": "./dist/src/prisma.js"
+    ".": "./dist/src/index.js"
   },
-  "types": "./dist/src/prisma.d.ts",
-  "main": "./dist/src/prisma.js",
+  "types": "./dist/src/index.d.ts",
+  "main": "./dist/src/index.js",
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",

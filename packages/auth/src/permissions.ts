@@ -1,8 +1,6 @@
 import { createAccessControl } from "better-auth/plugins/access";
 import {
     defaultStatements,
-    adminAc,
-    userAc,
 } from "better-auth/plugins/admin/access";
 
 export const allPermissions = [
@@ -26,15 +24,15 @@ const statements = {
     table: ["create", "read", "update", "delete"],
     reservation: ["create", "read", "update", "delete"],
     kds: ["view", "update_status"],                                // Kitchen Display System
-    report: ["view"],                                             // Analytics & Financials
-    session: [],
+    report: ["view"],                                              // Analytics & Financials
+    session: ["list", "revoke", "delete"],
 } as const;
 
 export const ac = createAccessControl(statements);
 
 // Admin Role
 export const ADMIN = ac.newRole({
-    ...adminAc, // Inherit default admin abilities (like managing users)
+    session: ["list", "revoke", "delete"],
     order: ["create", "read", "update", "delete", "cancel"],
     category: ["create", "read", "update", "delete"],
     menu: ["create", "read", "update", "delete", "generate"],
@@ -47,7 +45,6 @@ export const ADMIN = ac.newRole({
 
 // Manager Role
 export const MANAGER = ac.newRole({
-    ...userAc,
     order: ["create", "read", "update", "delete", "cancel"],
     category: ["create", "read", "update", "delete"],
     menu: ["create", "read", "update", "delete", "generate"],
@@ -61,7 +58,6 @@ export const MANAGER = ac.newRole({
 
 // Staff Role
 export const STAFF = ac.newRole({
-    ...userAc,
     order: ["create", "read", "update"], // Waiters can create and update orders
     category: ["read"],
     menu: ["read"],
@@ -75,7 +71,6 @@ export const STAFF = ac.newRole({
 
 // Kitchen Role
 export const KITCHEN = ac.newRole({
-    ...userAc,
     order: ["read"],
     category: ["read"],
     menu: ["read"],
@@ -89,7 +84,6 @@ export const KITCHEN = ac.newRole({
 
 // Customer Role
 export const CUSTOMER = ac.newRole({
-    ...userAc,
     order: ["create", "read", "cancel"], // Can order online
     category: ["read"],
     menu: ["read"],

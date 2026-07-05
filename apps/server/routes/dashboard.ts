@@ -1,12 +1,12 @@
-import express from "express";
+import express, { Router } from "express";
 
 import {
   getDashboardCharts,
   getDashboardStats,
   getDashboardLists,
-} from "../controllers/dashboard";
+} from "../controllers/dashboard.js";
 
-const dashboardRouter = express.Router();
+const dashboardRouter: Router = express.Router();
 dashboardRouter.get(
   "/stats",
   getDashboardStats,

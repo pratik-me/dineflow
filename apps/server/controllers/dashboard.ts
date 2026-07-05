@@ -1,21 +1,17 @@
 import type { Request, Response } from "express";
-import { prisma } from "../lib/prisma";
+import { prisma } from "@repo/database";
 
 
-// I used ai for this based on the design of our dashboard => source code free
 export const getDashboardStats = async (req: Request, res: Response) => {
   try {
     const now = new Date();
 
-    // The current 7-day window
     const sevenDaysAgo = new Date(now);
     sevenDaysAgo.setDate(now.getDate() - 7);
 
-    // The previous 7-day window (for trend calculation)
     const fourteenDaysAgo = new Date(now);
     fourteenDaysAgo.setDate(now.getDate() - 14);
 
-    // Helper to calculate percentage change
     const calculateTrend = (current: number, previous: number) => {
       if (previous === 0) return current > 0 ? 100 : 0;
       return Math.round(((current - previous) / previous) * 100);
@@ -59,7 +55,6 @@ export const getDashboardStats = async (req: Request, res: Response) => {
       (o: any) => o.orderType === "TAKEAWAY" || o.orderType === "DELIVERY",
     ).length;
 
-    // 4. Format Response
     res.status(200).json({
       revenue: {
         value: currentRevenue,
@@ -88,7 +83,6 @@ export const getDashboardCharts = async (req: Request, res: Response) => {
   try {
     const now = new Date();
 
-    // Go back 6 days to include today as the 7th day (e.g., Fri to Thu)
     const sevenDaysAgo = new Date(now);
     sevenDaysAgo.setDate(now.getDate() - 6);
     sevenDaysAgo.setHours(0, 0, 0, 0);
@@ -111,16 +105,12 @@ export const getDashboardCharts = async (req: Request, res: Response) => {
       },
     });
 
-    // =========================================================
-    // 1. Process Daily Sales (For the Area Chart)
-    // =========================================================
+    //? 1. Process Daily Sales (For the Area Chart)
     const dailySales: Record<string, number> = {};
 
-    // Initialize timeline for the last 7 days so days with $0 still show up on the chart
     for (let i = 6; i >= 0; i--) {
       const d = new Date(now);
       d.setDate(now.getDate() - i);
-      // Format as short weekday (e.g., "Mon", "Tue")
       const dayLabel = d.toLocaleDateString("en-US", { weekday: "short" });
       dailySales[dayLabel] = 0;
     }
@@ -140,18 +130,15 @@ export const getDashboardCharts = async (req: Request, res: Response) => {
     });
 
     const salesData = Object.entries(dailySales).map(([time, sales]) => ({
-      time, // This maps perfectly to the X-Axis in Recharts
+      time,
       sales: Number(sales.toFixed(2)),
     }));
 
-    // =========================================================
-    // 2. Process Category Income (For the Donut Chart)
-    // =========================================================
+    //? 2. Process Category Income (For the Donut Chart)
     const categoryTotals: Record<string, number> = {};
 
     orders.forEach((order: any) => {
       order.items.forEach((item: any) => {
-        // Fallback in case category got deleted
         const catName = item.menuItem?.category?.name || "Uncategorized";
         const itemTotal = item.price * item.quantity;
 
@@ -160,7 +147,6 @@ export const getDashboardCharts = async (req: Request, res: Response) => {
       });
     });
 
-    // Assign consistent colors for the Donut Chart
     const colors = [
       "#10b981", // Emerald
       "#ef4444", // Red
@@ -178,7 +164,6 @@ export const getDashboardCharts = async (req: Request, res: Response) => {
         color: colors[idx % colors.length],
       }));
 
-    // If no sales this week, provide a placeholder so the chart doesn't crash
     if (categoryData.length === 0) {
       categoryData.push({ name: "No Sales Yet", value: 1, color: "#e2e8f0" });
     }
@@ -200,9 +185,7 @@ export const getDashboardLists = async (req: Request, res: Response) => {
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(today.getDate() - 7);
 
-    // =========================================================
-    // 1. Trending Dishes (Past 7 Days)
-    // =========================================================
+    //? 1. Trending Dishes (Past 7 Days)
     // Fetch all items from valid orders in the last 7 days
     const recentOrderItems = await prisma.orderItem.findMany({
       where: {
@@ -218,7 +201,6 @@ export const getDashboardLists = async (req: Request, res: Response) => {
       },
     });
 
-    // Aggregate the quantities in JavaScript
     const itemCounts: Record<
       string,
       { name: string; image: string | null; orders: number }
@@ -236,15 +218,12 @@ export const getDashboardLists = async (req: Request, res: Response) => {
       itemCounts[id].orders += item.quantity;
     });
 
-    // Convert to array, sort by orders descending, and take the top 4
     const trendingDishes = Object.entries(itemCounts)
       .map(([id, data]) => ({ id, ...data }))
       .sort((a, b) => b.orders - a.orders)
       .slice(0, 4);
 
-    // =========================================================
-    // 2. Out of Stock Dishes
-    // =========================================================
+    //? 2. Out of Stock Dishes
     const outOfStockItems = await prisma.menuItem.findMany({
       where: { isAvailable: false },
       select: { id: true, name: true, image: true },

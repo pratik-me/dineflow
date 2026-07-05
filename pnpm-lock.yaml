@@ -132,6 +132,12 @@ importers:
       '@prisma/client':
         specifier: '6.19'
         version: 6.19.3(prisma@6.19.3)(typescript@6.0.3)
+      '@repo/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
+      '@repo/database':
+        specifier: workspace:*
+        version: link:../../packages/database
       '@repo/edgestore':
         specifier: workspace:*
         version: link:../../packages/edgestore
