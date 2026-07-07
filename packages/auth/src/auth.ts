@@ -5,7 +5,7 @@ import crypto from "crypto";
 import { admin } from "better-auth/plugins";
 import { stripe } from "@better-auth/stripe";
 import Stripe from "stripe";
-import { ac, ADMIN, CUSTOMER, KITCHEN, MANAGER, STAFF } from "./permissions";
+import { ac, ADMIN, CUSTOMER, KITCHEN, MANAGER, STAFF } from "./permissions.js";
 import {getIO} from "@repo/socket"
 
 export const stripeClient: Stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {

@@ -1,3 +1,5 @@
+"use client";
+
 import { customFetch } from "@/lib/api";
 import type { itemsProps, PaginatedResponseProps } from "@/utils/types";
 import { useQuery } from "@tanstack/react-query";

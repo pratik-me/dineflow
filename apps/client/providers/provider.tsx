@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { SocketProvider } from "@/context/socket-provider";
-import { EdgeStoreProvider } from "@/lib/edgestore"; 
+import SocketProvider from "../providers/socket-provider";
+import { EdgeStoreProvider } from "@repo/edgestore/client";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());

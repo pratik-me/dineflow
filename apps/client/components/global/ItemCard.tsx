@@ -1,10 +1,11 @@
+"use client";
+
 import { customFetch } from "@/lib/api";
-import { useEdgeStore } from "@repo/edgestore";
-import { useHomeCart, usePosCart } from "@/store";
+import { useEdgeStore } from "@repo/edgestore/client";
+import { useHomeCart } from "@/store";
 import type { itemsProps } from "@/utils/types";
 import { useMutation } from "@tanstack/react-query";
-import { Edit, Plus, Trash2 } from "lucide-react";
-import Link from "next/link";
+import { Plus } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";

@@ -1,8 +1,20 @@
-import { Utensils } from "lucide-react";
+"use client";
+
 import Theme from "@/components/sidebar/Theme";
-import { CartSheet } from "../global/OrderSummary";
+import Image from "next/image";
+import { useTheme } from "@/providers/theme-provider";
+import Link from "next/link";
+import { HeaderBar } from "@/utils/consts";
 
 const Header = () => {
+  const context = useTheme();
+  const theme =
+    context.theme === "system"
+      ? window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light"
+      : context.theme;
+  const logoUrl = theme === "dark" ? "dineflow-logo.svg" : "dineflow-dark.svg";
   //   const { data } = authClient.useSession();
   //   const isAdminOrManager =
   //     data?.user.role === "ADMIN" || data?.user.role === "MANAGER";
@@ -10,44 +22,17 @@ const Header = () => {
   return (
     <div className="relative z-50 w-full lg:max-w-[80%] mx-auto px-8 lg:px-12 py-8 flex items-center justify-between">
       <div className="flex items-center gap-2 group cursor-pointer">
-        <div className="size-6 lg:size-10 rounded-full bg-[#241006] dark:bg-white flex items-center justify-center transition-transform group-hover:rotate-12">
-          <Utensils className="text-white dark:text-primary size-4 lg:size-6" />
-        </div>
-        <span className="text-lg lg:text-2xl font-black tracking-tighter uppercase text-[#241006] dark:text-white">
-          Dine Flow
-        </span>
+        <Image src={logoUrl} alt="logo.svg" height={200} width={200} />
       </div>
       <div className="hidden lg:flex items-center gap-10">
-        <a
-          href="#menu"
-          className="text-sm font-bold text-[#241006]/70 dark:text-white/70 hover:text-[#241006] dark:hover:text-white transition-colors"
-        >
-          Menu +
-        </a>
-        <a
-          href="#about"
-          className="text-sm font-bold text-[#241006]/70 dark:text-white/70 hover:text-[#241006] dark:hover:text-white transition-colors"
-        >
-          About Us
-        </a>
-        <a
-          href="#locations"
-          className="text-sm font-bold text-[#241006]/70 dark:text-white/70 hover:text-[#241006] dark:hover:text-white transition-colors"
-        >
-          Locations
-        </a>
-        <a
-          href="#resources"
-          className="text-sm font-bold text-[#241006]/70 dark:text-white/70 hover:text-[#241006] dark:hover:text-white transition-colors"
-        >
-          Resources
-        </a>
-        <a
-          href="#contact"
-          className="text-sm font-bold text-[#241006]/70 dark:text-white/70 hover:text-[#241006] dark:hover:text-white transition-colors"
-        >
-          Contact Us
-        </a>
+        {HeaderBar.map((item) => (
+          <Link
+            href={item.href}
+            className="text-sm font-bold text-[#241006]/70 dark:text-white/70 hover:text-[#241006] hover:text-[18px] dark:hover:text-white transition-all"
+          >
+            {item.title}
+          </Link>
+        ))}
       </div>
 
       <div className="flex items-center gap-4">

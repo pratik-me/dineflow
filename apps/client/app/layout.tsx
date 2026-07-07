@@ -1,6 +1,4 @@
-// app/layout.tsx
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Saira, Geist } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
 import ToastProvider from "@/providers/toast-provider";
@@ -36,12 +34,6 @@ export default function RootLayout({
       className={cn(saira.className, "font-sans", geist.variable)}
       suppressHydrationWarning
     >
-      <head>
-        <Script 
-          src="/scripts/theme-init.ts" 
-          strategy="beforeInteractive"           // Executes the script before react hydration happens 
-        />
-      </head>
       <body>
         <ThemeProvider defaultTheme="system" storageKey="medflow-theme">
           <ToastProvider />

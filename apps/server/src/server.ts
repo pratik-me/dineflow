@@ -10,8 +10,7 @@ import morgan from "morgan";
 import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import { edgestoreHandler } from "@repo/edgestore"
 import { createServer } from "http";
-
-import { getIO, initSocket } from "../lib/socket.js";
+import { getIO, initSocket } from "@repo/socket";
 
 dotenv.config();
 const app = express();
@@ -24,7 +23,7 @@ app.set("io", getIO());
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: process.env.CLIENT_URL || "http://localhost:3000",
     credentials: true,
   }),
 );

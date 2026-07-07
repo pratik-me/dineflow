@@ -20,16 +20,15 @@ const Hero = () => {
         <Header />
         {/*//? Hero Section */}
         <section className="relative z-10 max-w-[80%] mx-auto px-8 lg:px-12 flex flex-col lg:flex-row items-center min-h-[80vh] pt-12 lg:pt-0">
-          {/* Text Content */}
           <div className="w-full lg:max-w-2xl space-y-8 text-center lg:text-left z-20">
             <div>
-              <h1 className="text-5xl md:text-8xl font-black tracking-tighter leading-[0.85] text-[#241006] dark:text-white uppercase">
+              <h1 className="text-5xl md:text-8xl font-black tracking-tighter leading-[0.85] text-[#241006] dark:text-orange-400 uppercase">
                 FUEL{" "}
                 <span className="text-luxury text-white dark:text-primary lowercase">
                   Your day
                 </span>{" "}
                 <br />
-                the <span className="text-luxury lowercase">healthy</span> way
+                the <span className="text-luxury lowercase text-white dark:text-primary">healthy</span> way
               </h1>
               <p className="mt-8 text-lg md:text-xl text-[#241006]/80 dark:text-white/80 max-w-md mx-auto lg:mx-0 leading-relaxed font-medium">
                 Discover our customizable salads and bowls made from the
@@ -40,7 +39,7 @@ const Hero = () => {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
               <Link
                 href="/#items"
-                className="bg-[#241006] dark:bg-white text-white dark:text-primary px-10 py-5 rounded-full font-black text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-2xl shadow-black/20"
+                className="bg-[#241006] dark:bg-white text-white dark:text-gray-500 px-10 py-5 rounded-full font-black text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-2xl shadow-black/20"
               >
                 Order Food
               </Link>

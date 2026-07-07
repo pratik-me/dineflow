@@ -1,3 +1,5 @@
+"use client";
+
 import { usePosCart, useHomeCart } from "@/store";
 import Empty from "./Empty";
 import { Button } from "@/components/ui/button";

@@ -1,8 +1,6 @@
 import { createAccessControl } from "better-auth/plugins/access";
 import {
   defaultStatements,
-  adminAc,
-  userAc,
 } from "better-auth/plugins/admin/access";
 
 export const allPermissions = [
