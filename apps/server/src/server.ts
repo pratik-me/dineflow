@@ -11,6 +11,9 @@ import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import { edgestoreHandler } from "@repo/edgestore"
 import { createServer } from "http";
 import { getIO, initSocket } from "@repo/socket";
+import dashboardRouter from "../routes/dashboard.js";
+import { auth } from "@repo/auth";
+import categoryRouter from "../routes/category.js";
 
 dotenv.config();
 const app = express();
@@ -44,9 +47,18 @@ if (process.env.NODE_ENV === "development") {
 app.get("/edgestore/*splat", edgestoreHandler);
 app.post("/edgestore/*splat", edgestoreHandler);
 
+app.use("/api/dashboard", dashboardRouter);
+app.use("/api/category", categoryRouter);
 
 app.get("/", (req: Request, res: Response) => {
   res.send("Hello from the backend!");
+});
+
+app.get("/api/me", async (req, res) => {
+  const session = await auth.api.getSession({
+    headers: fromNodeHeaders(req.headers),
+  });
+  res.status(200).json({ session });
 });
 
 

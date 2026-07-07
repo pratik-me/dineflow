@@ -28,7 +28,11 @@ const Hero = () => {
                   Your day
                 </span>{" "}
                 <br />
-                the <span className="text-luxury lowercase text-white dark:text-primary">healthy</span> way
+                the{" "}
+                <span className="text-luxury lowercase text-white dark:text-primary">
+                  healthy
+                </span>{" "}
+                way
               </h1>
               <p className="mt-8 text-lg md:text-xl text-[#241006]/80 dark:text-white/80 max-w-md mx-auto lg:mx-0 leading-relaxed font-medium">
                 Discover our customizable salads and bowls made from the
